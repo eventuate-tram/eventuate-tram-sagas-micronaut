@@ -1,17 +1,7 @@
-plugins {
-    id "io.spring.dependency-management" version "1.1.7"
-}
-
-
-
-dependencyManagement {
-    imports {
-        mavenBom "io.micronaut:micronaut-bom:$micronautVersion"
-    }
-}
-
 
 dependencies {
+    testRuntimeOnly "org.yaml:snakeyaml"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     testImplementation project(":eventuate-tram-sagas-micronaut-common")
 
     api "io.eventuate.common.micronaut:eventuate-common-micronaut-data-jdbc:$eventuateCommonMicronautVersion"
@@ -33,17 +23,17 @@ dependencies {
     }
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
-    annotationProcessor "io.micronaut:micronaut-validation"
-    annotationProcessor "io.micronaut.configuration:micronaut-openapi"
+    annotationProcessor "io.micronaut.validation:micronaut-validation-processor"
+    annotationProcessor "io.micronaut.openapi:micronaut-openapi"
     api "io.micronaut:micronaut-inject"
-    api "io.micronaut:micronaut-validation"
+    api "io.micronaut.validation:micronaut-validation"
     api "io.micronaut:micronaut-runtime"
 
     testAnnotationProcessor "io.micronaut:micronaut-inject-java"
-    testAnnotationProcessor "io.micronaut:micronaut-validation"
-    testAnnotationProcessor "io.micronaut.configuration:micronaut-openapi"
+    testAnnotationProcessor "io.micronaut.validation:micronaut-validation"
+    testAnnotationProcessor "io.micronaut.openapi:micronaut-openapi"
     testImplementation "io.micronaut:micronaut-inject"
-    testImplementation "io.micronaut:micronaut-validation"
+    testImplementation "io.micronaut.validation:micronaut-validation"
     testImplementation "io.micronaut:micronaut-runtime"
     testAnnotationProcessor "io.micronaut:micronaut-inject-java"
     testImplementation "org.junit.jupiter:junit-jupiter-api"

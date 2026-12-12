@@ -1,10 +1,10 @@
 package io.eventuate.tram.sagas.micronaut.inmemory;
 
-import io.eventuate.common.inmemorydatabase.EventuateDatabaseScriptSupplier;
+import io.eventuate.common.database.inmemorydatabase.EventuateDatabaseScriptSupplier;
 import io.micronaut.context.annotation.Factory;
 
-import javax.inject.Named;
-import javax.inject.Singleton;
+import jakarta.inject.Named;
+import jakarta.inject.Singleton;
 import java.util.Collections;
 
 

@@ -2,11 +2,11 @@ package io.eventuate.examples.tram.sagas.ordersandcustomers.micronaut.customers.
 
 import io.eventuate.examples.tram.sagas.ordersandcustomers.customers.domain.Customer;
 import io.eventuate.examples.tram.sagas.ordersandcustomers.customers.domain.CustomerDao;
-import io.micronaut.transaction.annotation.TransactionalAdvice;
+import io.micronaut.transaction.annotation.Transactional;
 
-import javax.inject.Singleton;
-import javax.persistence.EntityManager;
-import javax.persistence.PersistenceContext;
+import jakarta.inject.Singleton;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 @Singleton
 public class CustomerDaoImpl implements CustomerDao {
@@ -20,7 +20,7 @@ public class CustomerDaoImpl implements CustomerDao {
   }
 
   @Override
-  @TransactionalAdvice
+  @Transactional
   public Customer save(Customer customer) {
     entityManager.persist(customer);
     return customer;

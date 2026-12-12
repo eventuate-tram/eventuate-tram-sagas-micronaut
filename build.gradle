@@ -99,3 +99,13 @@ subprojects {
 tasks.matching { it.name == 'javadocJar' }.configureEach {
     dependsOn tasks.matching { it.name == 'aggregateJavaDocs' }
 }
+
+subprojects {
+    if (!project.name.endsWith("-bom")) {
+        dependencies {
+            implementation platform("io.micronaut.platform:micronaut-platform:$micronautVersion")
+            annotationProcessor platform("io.micronaut.platform:micronaut-platform:$micronautVersion")
+            testAnnotationProcessor platform("io.micronaut.platform:micronaut-platform:$micronautVersion")
+        }
+    }
+}

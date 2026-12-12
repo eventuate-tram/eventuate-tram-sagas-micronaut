@@ -2,11 +2,11 @@ package io.eventuate.tram.sagas.micronaut.configuration.test;
 
 import io.eventuate.tram.messaging.producer.common.MessageProducerImplementation;
 import io.eventuate.tram.messaging.producer.jdbc.MessageProducerJdbcImpl;
-import io.micronaut.test.annotation.MicronautTest;
-import org.junit.Assert;
+import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import javax.inject.Inject;
+import jakarta.inject.Inject;
 
 @MicronautTest(transactional = false)
 public class SagaMessageProducerConfigurationTest {
@@ -16,6 +16,6 @@ public class SagaMessageProducerConfigurationTest {
 
   @Test
   public void testThatJdbcProducerIsUsed() {
-    Assert.assertTrue(messageProducer instanceof MessageProducerJdbcImpl);
+    Assertions.assertTrue(messageProducer instanceof MessageProducerJdbcImpl);
   }
 }

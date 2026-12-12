@@ -3,8 +3,8 @@ package io.eventuate.tram.sagas.micronaut.testing;
 import io.eventuate.tram.sagas.testing.SagaParticipantStubManager;
 import io.micronaut.context.annotation.Context;
 
-import javax.annotation.PostConstruct;
-import javax.inject.Inject;
+import jakarta.annotation.PostConstruct;
+import jakarta.inject.Inject;
 import java.util.Arrays;
 
 @Context
