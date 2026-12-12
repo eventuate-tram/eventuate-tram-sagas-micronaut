@@ -12,9 +12,9 @@ dependencyManagement {
 }
 
 dependencies {
-    api project(":eventuate-tram-sagas-common-in-memory")
+    api "io.eventuate.tram.sagas:eventuate-tram-sagas-common-in-memory:$eventuateTramSagasVersion"
 
-    implementation  "io.eventuate.tram.core:eventuate-tram-micronaut-in-memory:$eventuateTramVersion"
+    implementation  "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-in-memory:$eventuateTramMicronautVersion"
     implementation "com.h2database:h2:$h2Version"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"

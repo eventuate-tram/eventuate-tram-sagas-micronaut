@@ -14,13 +14,13 @@ dependencyManagement {
 dependencies {
     api project(":eventuate-tram-sagas-micronaut-orchestration-simple-dsl")
     api project(":eventuate-tram-sagas-micronaut-participant")
-    api project(":orders-and-customers")
+    api "io.eventuate.tram.sagas:orders-and-customers:$eventuateTramSagasVersion"
 
-    api "io.eventuate.common:eventuate-common-micronaut-data-jdbc:$eventuateCommonVersion"
+    api "io.eventuate.common.micronaut:eventuate-common-micronaut-data-jdbc:$eventuateCommonMicronautVersion"
     api "io.eventuate.util:eventuate-util-test:$eventuateUtilVersion"
-    api project(":eventuate-tram-sagas-testing-support")
+    api "io.eventuate.tram.sagas:eventuate-tram-sagas-testing-support:$eventuateTramSagasVersion"
 
-    api "io.eventuate.tram.core:eventuate-tram-micronaut-jdbc-kafka:$eventuateTramVersion"
+    api "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-jdbc-kafka:$eventuateTramMicronautVersion"
     api "io.micronaut.sql:micronaut-hibernate-jpa"
     annotationProcessor "jakarta.persistence:jakarta.persistence-api:3.1.0"
     annotationProcessor "io.micronaut:micronaut-inject-java"

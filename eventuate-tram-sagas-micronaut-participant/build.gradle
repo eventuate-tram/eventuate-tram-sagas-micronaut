@@ -13,9 +13,9 @@ dependencyManagement {
 }
 
 dependencies {
-    api project(":eventuate-tram-sagas-participant")
+    api "io.eventuate.tram.sagas:eventuate-tram-sagas-participant:$eventuateTramSagasVersion"
     api project(":eventuate-tram-sagas-micronaut-common")
-    api "io.eventuate.common:eventuate-common-micronaut-jdbc:$eventuateCommonVersion"
+    api "io.eventuate.common.micronaut:eventuate-common-micronaut-jdbc:$eventuateCommonMicronautVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"

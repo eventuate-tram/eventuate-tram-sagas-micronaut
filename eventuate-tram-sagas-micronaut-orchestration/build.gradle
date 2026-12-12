@@ -13,12 +13,12 @@ dependencyManagement {
 }
 
 dependencies {
-    api project(":eventuate-tram-sagas-orchestration")
+    api "io.eventuate.tram.sagas:eventuate-tram-sagas-orchestration:$eventuateTramSagasVersion"
     api project(":eventuate-tram-sagas-micronaut-common")
 
-    api "io.eventuate.tram.core:eventuate-tram-micronaut-events:$eventuateTramVersion"
-    api "io.eventuate.tram.core:eventuate-tram-micronaut-commands:$eventuateTramVersion"
-    api "io.eventuate.common:eventuate-common-micronaut-jdbc:$eventuateCommonVersion"
+    api "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-events:$eventuateTramMicronautVersion"
+    api "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-commands:$eventuateTramMicronautVersion"
+    api "io.eventuate.common.micronaut:eventuate-common-micronaut-jdbc:$eventuateCommonMicronautVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"

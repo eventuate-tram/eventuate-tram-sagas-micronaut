@@ -1,6 +1,6 @@
 
 dependencies {
-    api project(":eventuate-tram-sagas-orchestration-simple-dsl")
+    api "io.eventuate.tram.sagas:eventuate-tram-sagas-orchestration-simple-dsl:$eventuateTramSagasVersion"
     api project(":eventuate-tram-sagas-micronaut-orchestration")
 }
 tasks.withType(Test).configureEach {

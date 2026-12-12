@@ -14,7 +14,7 @@ dependencyManagement {
 dependencies {
     testImplementation project(":orders-and-customers-micronaut")
     testImplementation project(":eventuate-tram-sagas-micronaut-in-memory")
-    testImplementation "io.eventuate.tram.core:eventuate-tram-micronaut-in-memory:$eventuateTramVersion"
+    testImplementation "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-in-memory:$eventuateTramMicronautVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"

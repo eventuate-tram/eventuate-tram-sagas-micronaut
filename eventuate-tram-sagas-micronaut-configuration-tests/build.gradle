@@ -14,18 +14,18 @@ dependencyManagement {
 dependencies {
     testImplementation project(":eventuate-tram-sagas-micronaut-common")
 
-    api "io.eventuate.common:eventuate-common-micronaut-data-jdbc:$eventuateCommonVersion"
+    api "io.eventuate.common.micronaut:eventuate-common-micronaut-data-jdbc:$eventuateCommonMicronautVersion"
 
-    testImplementation project(":eventuate-tram-sagas-orchestration-simple-dsl")
+    testImplementation "io.eventuate.tram.sagas:eventuate-tram-sagas-orchestration-simple-dsl:$eventuateTramSagasVersion"
     testImplementation project(":eventuate-tram-sagas-micronaut-participant")
     testImplementation project(":eventuate-tram-sagas-micronaut-orchestration")
 
-    testImplementation "io.eventuate.tram.core:eventuate-tram-micronaut-events:$eventuateTramVersion"
-    testImplementation "io.eventuate.tram.core:eventuate-tram-micronaut-producer-jdbc:$eventuateTramVersion"
-    testImplementation "io.eventuate.tram.core:eventuate-tram-micronaut-consumer-jdbc:$eventuateTramVersion"
-    testImplementation "io.eventuate.tram.core:eventuate-tram-micronaut-messaging:$eventuateTramVersion"
-    testImplementation "io.eventuate.tram.core:eventuate-tram-micronaut-consumer-kafka:$eventuateTramVersion"
-    testImplementation "io.eventuate.tram.core:eventuate-tram-micronaut-events:$eventuateTramVersion"
+    testImplementation "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-events:$eventuateTramMicronautVersion"
+    testImplementation "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-producer-jdbc:$eventuateTramMicronautVersion"
+    testImplementation "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-consumer-jdbc:$eventuateTramMicronautVersion"
+    testImplementation "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-messaging:$eventuateTramMicronautVersion"
+    testImplementation "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-consumer-kafka:$eventuateTramMicronautVersion"
+    testImplementation "io.eventuate.tram.core.micronaut:eventuate-tram-micronaut-events:$eventuateTramMicronautVersion"
 
     api "com.mysql:mysql-connector-j:$mysqlConnectorVersion"
     api ("org.postgresql:postgresql:$postgresqlVersion") {

@@ -13,7 +13,7 @@ dependencyManagement {
 }
 
 dependencies {
-    api project(":eventuate-tram-sagas-testing-support")
+    api "io.eventuate.tram.sagas:eventuate-tram-sagas-testing-support:$eventuateTramSagasVersion"
 
     annotationProcessor "io.micronaut:micronaut-inject-java"
     annotationProcessor "io.micronaut:micronaut-validation"
