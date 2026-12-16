@@ -9,6 +9,7 @@ buildscript {
     dependencies {
         classpath "com.avast.gradle:gradle-docker-compose-plugin:$dockerComposePluginVersion"
         classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-publish:$eventuatePluginsGradleVersion"
+        classpath "io.eventuate.plugins.gradle:eventuate-plugins-gradle-test-variants:$eventuatePluginsGradleVersion"
     }
 }
 
@@ -67,6 +68,25 @@ gradle.projectsEvaluated {
 
 }
 
+apply plugin: "io.eventuate.plugins.gradle.testvariants.TestVariants"
+
+testVariants {
+    variant('mysql') {
+        database 'mysql'
+        // Runs only the two in-memory integration test subprojects
+        variant('InMemory') { optIn true }
+        variant('DbId')     { dbId true; environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+    variant('mssql') {
+        database 'mssql'; environment MICRONAUT_ENVIRONMENTS: 'mssql'
+        variant('DbId') { dbId true; environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+    variant('postgres') {
+        database 'postgres'; environment MICRONAUT_ENVIRONMENTS: 'postgres'
+        variant('DbId') { dbId true; environment USE_DB_ID: 'true', EVENTUATE_OUTBOX_ID: '1' }
+    }
+}
+
 dockerCompose {
     environment.put "EVENTUATE_COMMON_DATABASE_VERSION", eventuateCommonDatabaseImageVersion
     environment.put "EVENTUATE_COMMON_ZOOKEEPER_VERSION", eventuateCommonZookeeperImageVersion
@@ -74,17 +94,17 @@ dockerCompose {
     environment.put "EVENTUATE_SAGA_VERSION", eventuateTramSagasImageVersion
     environment.put "EVENTUATE_MESSAGING_KAFKA_IMAGE_VERSION", eventuateMessagingKafkaImageVersion
 
-    mysqlAll {
+    mysql {
         projectName = null
         useComposeFiles = ["docker-compose-mysql.yml"]
     }
 
-    mssqlAll {
+    mssql {
         projectName = null
         useComposeFiles = ["docker-compose-mssql.yml"]
     }
 
-    postgresAll {
+    postgres {
         projectName = null
         useComposeFiles = ["docker-compose-postgres.yml"]
     }

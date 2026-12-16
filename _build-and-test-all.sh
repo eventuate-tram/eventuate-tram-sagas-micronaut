@@ -2,29 +2,36 @@
 
 set -e
 
-./gradlew testClasses
+VARIANT=${1?"usage: $0 <variant> [gradle arguments...]"}
+shift
+# Capitalised without Bash 4's ${VARIANT^}, so that it works with macOS's Bash 3.2
+VARIANT_TASK=test$(echo "${VARIANT:0:1}" | tr '[:lower:]' '[:upper:]')${VARIANT:1}
 
-if [[ "${EVENTUATEDATABASE}" = "mysql" ]]; then
+GRADLE_ARGS=("$@")
 
-  export EVENTUATEDATABASE=h2
+function compose() {
+  ./gradlew "${VARIANT}Compose$1"
+}
 
-  ./gradlew :orders-and-customers-micronaut-in-memory-integration-tests:cleanTest :orders-and-customers-micronaut-in-memory-integration-tests:test \
-    :orders-and-customers-micronaut-local-saga-in-memory-integration-tests:cleanTest :orders-and-customers-micronaut-local-saga-in-memory-integration-tests:test
+./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} testClasses
 
-  export EVENTUATEDATABASE=mysql
+compose Down
+compose Up
+
+./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} build -x test "$VARIANT_TASK"
+
+if [ "$VARIANT" = mysql ] ; then
+  # Only the two in-memory integration test subprojects opt into this variant
+  ./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} "${VARIANT_TASK}InMemory"
 fi
 
-./gradlew "${database?}AllComposeDown"
-./gradlew "${database?}AllComposeUp"
-
-./gradlew cleanTest -x :orders-and-customers-micronaut-in-memory-integration-tests:test -x :orders-and-customers-micronaut-local-saga-in-memory-integration-tests:test cleanTest build
-
-export EVENTUATE_OUTBOX_ID=1
+# Read by the compose files
 export USE_DB_ID=true
+export EVENTUATE_OUTBOX_ID=1
 
-./gradlew "${database?}AllComposeDown"
-./gradlew "${database?}AllComposeUp"
+compose Down
+compose Up
 
-./gradlew cleanTest -x :orders-and-customers-micronaut-in-memory-integration-tests:test -x :orders-and-customers-micronaut-local-saga-in-memory-integration-tests:test  cleanTest build
+./gradlew ${GRADLE_ARGS[@]+"${GRADLE_ARGS[@]}"} "${VARIANT_TASK}DbId"
 
-./gradlew "${database?}AllComposeDown"
+compose Down

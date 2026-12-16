@@ -26,4 +26,11 @@ test {
     useJUnitPlatform()
 }
 
-
+testVariants {
+    // An in-memory test, which runs only in the variant that no other subproject takes part in
+    optIn 'mysqlInMemory'
+    configureEach { variant, task ->
+        if (variant.name != 'mysqlInMemory')
+            task.enabled = false
+    }
+}
